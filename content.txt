@@ -1,0 +1,233 @@
+
+   
+
+
+
+
+
+
+
+
+
+
+
+//testimonials.tsx
+"use client";
+
+import React from "react";
+import { testimonialsItems } from "@/data/data";
+import Image from "next/image";
+import { RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/navigation";
+
+export default function Testimonials() {
+  return (
+    <div className="container">
+      {/* Title */}
+      <div className="max-w-2xl space-y-2">
+        <p className="subtitle">Testimonials</p>
+        <h2 className="title">Hear from Our 1,000+ Happy Patients</h2>
+        <p className="mt-3">
+          Lorem ipsum dolor sit amet consectetur. Amet platea egestas aliquam
+          habitant. Hac
+        </p>
+      </div>
+
+      {/* Swiper */}
+      <Swiper
+        modules={[Navigation]}
+        spaceBetween={20}
+        slidesPerView={1}
+        loop={true}
+        navigation={{
+          prevEl: ".prev-btn",
+          nextEl: ".next-btn",
+        }}
+        breakpoints={{
+          768: {
+            slidesPerView: 2,
+          },
+        }}
+        className="mt-11"
+      >
+        {testimonialsItems.map((item) => (
+          <SwiperSlide
+            key={item.id}
+            className="border border-primary-200 p-5 rounded-md overflow-hidden !flex flex-col sm:flex-row items-start gap-5"
+          >
+            {/* Image */}
+            <div className="shrink-0">
+              <Image
+                src={item.img}
+                alt={item.author}
+                width={95}
+                height={95}
+                className="rounded-full ring-4 ring-primary-600 size-16"
+              />
+            </div>
+
+            {/* Content */}
+            <div className="space-y-4">
+              <p>{item.text}</p>
+              <p className="card-title">{item.author}</p>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+
+      {/* Navigation Buttons */}
+      <div className="flex items-center justify-center mt-11 lg:mt-16 gap-2.5">
+        <button
+          type="button"
+          className="prev-btn size-10 bg-primary-600 hover:bg-primary-700 transition-colors text-white rounded-full flex items-center justify-center border border-primary-800 focus:bg-primary-700"
+        >
+          <RiArrowLeftLine />
+        </button>
+
+        <button
+          type="button"
+          className="next-btn size-10 bg-primary-600 hover:bg-primary-700 transition-colors text-white rounded-full flex items-center justify-center border border-primary-800 focus:bg-primary-700"
+        >
+          <RiArrowRightLine />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+//footer
+"use client";
+
+import React from "react";
+import { footerListItems } from "@/data/data";
+import Link from "next/link";
+import Image from "next/image";
+import {
+  RiFacebookFill,
+  RiInstagramLine,
+  RiTwitterLine,
+} from "@remixicon/react";
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="relative mt-40 overflow-hidden">
+      {/* Animated Gradient Background */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary-600 via-purple-600 to-pink-500 opacity-10 animate-pulse"></div>
+
+      {/* Wave Effect */}
+      <div className="absolute top-0 left-0 w-full overflow-hidden leading-none -translate-y-1/2">
+        <svg
+          className="relative block w-full h-24"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1200 120"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,0V46.29c47.79,22,103.59,29.05,158,17C230,47,284,12,339,5.53c54.92-6.45,109,16.39,164,29.69S614,71,669,59.28c54.63-11.72,109-45.26,164-43.12,54.92,2.14,109,39.72,164,49.72s109-8,164-24V0Z"
+            className="fill-white"
+          ></path>
+        </svg>
+      </div>
+
+      <div className="bg-white/80 backdrop-blur-xl pt-24 pb-10 rounded-t-[60px] shadow-[0_-20px_60px_rgba(0,0,0,0.08)]">
+        <div className="container divide-y divide-gray-200">
+          {/* ================= TOP SECTION ================= */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.7fr_0.7fr] gap-16 pb-24">
+            {/* Newsletter */}
+            <div>
+              <h3 className="text-3xl font-bold bg-gradient-to-r from-primary-600 to-purple-600 bg-clip-text text-transparent">
+                Stay Connected With Dentora
+              </h3>
+
+              <p className="pt-5 text-gray-600 leading-relaxed">
+                Get expert dental tips, exclusive offers, and updates to keep
+                your smile bright and healthy.
+              </p>
+
+              <div className="mt-8 flex flex-col sm:flex-row gap-4">
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  className="flex-1 px-6 py-4 rounded-full border border-gray-200 focus:ring-2 focus:ring-primary-500 outline-none shadow-md transition"
+                />
+
+                <button className="px-8 py-4 rounded-full bg-gradient-to-r from-primary-600 to-purple-600 text-white font-semibold hover:scale-105 transition duration-300 shadow-xl">
+                  Subscribe
+                </button>
+              </div>
+            </div>
+
+            {/* Dynamic Lists */}
+            {footerListItems.map((item) => (
+              <div key={item.id}>
+                <p className="text-lg font-semibold mb-5 relative inline-block">
+                  {item.title}
+                  <span className="absolute left-0 -bottom-1 w-12 h-1 bg-gradient-to-r from-primary-600 to-purple-600 rounded-full"></span>
+                </p>
+
+                <ul className="space-y-3 text-gray-600">
+                  {item.list.map((label, index) => (
+                    <li key={index}>
+                      <Link
+                        href="#"
+                        className="hover:text-primary-600 transition-all duration-300 hover:translate-x-2 inline-block"
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* ================= BOTTOM ================= */}
+          <div className="flex items-center justify-between flex-wrap gap-6 pt-10">
+            {/* Logo + Social */}
+            <div className="flex items-center gap-8">
+              <Image
+                src="/images/logo.png"
+                alt="Dentora Logo"
+                width={170}
+                height={45}
+              />
+
+              <div className="flex items-center gap-5 text-xl">
+                <a className="p-3 rounded-full bg-white shadow-lg hover:bg-primary-600 hover:text-white hover:shadow-primary-500/40 transition-all duration-300">
+                  <RiFacebookFill />
+                </a>
+
+                <a className="p-3 rounded-full bg-white shadow-lg hover:bg-pink-500 hover:text-white hover:shadow-pink-400/40 transition-all duration-300">
+                  <RiInstagramLine />
+                </a>
+
+                <a className="p-3 rounded-full bg-white shadow-lg hover:bg-blue-500 hover:text-white hover:shadow-blue-400/40 transition-all duration-300">
+                  <RiTwitterLine />
+                </a>
+              </div>
+            </div>
+
+            <p className="text-gray-500 text-sm">
+              © {year} Dentora. Designed with care. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

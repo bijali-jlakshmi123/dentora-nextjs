@@ -1,65 +1,167 @@
+import Link from "next/link";
 import Image from "next/image";
+import { servicesSecItems, blogSecItems } from "@/data/data";
+import ServicesCard from "@/components/ServicesCard";
+import Testimonials from "@/components/Testimonials";
+import Cta from "@/components/Cta";
+import BlogCard from "@/components/BlogCard";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <>
+      {/* Hero */}
+      <section className="pt-32 relative">
+        <div className="container grid gap-16 space-y-10 sm:space-y-0 lg:grid-cols-2 lg:items-end">
+          {/*Content */}
+          <div className="max-w-xl md:max-w-2xl lg:max-w-none my-auto pb-10">
+            <p className="subtitle">Own Your Smile</p>
+            <h1 className="text-4xl md:text-5xl lg:text-[54px] font-bold">
+              BECAUSE YOU DESERVE TO {""}
+              <span className="text-primary-600">SMILE</span>
+            </h1>
+            <p className="py-[14px_32px]">
+              We combine innovation and expertise to offer exceptional care and
+              dependable results. Every treatment is thoughtfully planned to
+              ensure comfort, quality, and long-lasting benefits.
+            </p>
+            {/*Wrapper */}
+            <div className="flex flex-col md:flex-row gap-4">
+              <Link href={"/about"} className="primary-btn">
+                LEARN MORE
+              </Link>
+              <Link href={"/services"} className="secondary-btn">
+                BROWSE SERVICES
+              </Link>
+            </div>
+          </div>
+          {/*Images*/}
+          <div className="relative max-w-max lg:max-0 lg:ml-auto">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src={"/images/hero-img.png"}
+              alt="Hero Image"
+              width={727}
+              height={787}
+              className="relative z-20"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <Image
+              src={"/images/hero-card.png"}
+              alt="Hero Image"
+              width={229}
+              height={109}
+              className="absolute top-11 left-5 z-10 ring ring-primary-200 rounded-lg"
+            />
+          </div>
         </div>
-      </main>
-    </div>
+        {/* Bg clr */}
+        <div className="bg-primary-100 absolute bottom-0 right-0 h-5/12 w-3/4 sm:h-1/2 lg:w-1/2 lg:h-full rounded-tl-xl lg:rounded-tl-none -z-10" />
+
+        {/* Shape*/}
+        <Image
+          src={"/images/shape-1.svg"}
+          alt="shape"
+          width={200}
+          height={200}
+          className="absolute top-28 -left-8 -z-10"
+        />
+      </section>
+
+      {/*Services */}
+      <section className="section">
+        <div className="container">
+          {/*title*/}
+          <div className="flex gap-6 flex-wrap items-center justify-between">
+            <div>
+              <p className="subtitle">Services</p>
+              <h2 className="title max-w-md">
+                Innovative Dental Treatments for Confident Smiles
+              </h2>
+            </div>
+            <Link href={"/services"} className="primary-btn uppercase">
+              View All Services
+            </Link>
+          </div>
+          {/* wrapper */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
+            {servicesSecItems.map((item) => (
+              <ServicesCard key={item.id} {...item} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/*About */}
+      <section className="py-20 bg-primary-100/25 mt-20 relative">
+        <div className="container grid gap-14 lg:grid-cols-2 lg:items-center">
+          {/*content*/}
+          <div className="lg:order-1 space-y-1.5">
+            <p className="subtitile">About Us</p>
+            <h2 className="title">
+              Serving Our Community with 15 Years of Experience
+            </h2>
+            <p className="mt-4 mb-8">
+              Our practice combines expertise and innovation to deliver
+              outstanding care. From consultation to treatment, we prioritize
+              comfort, safety, and quality. Using modern techniques and a
+              patient-centered approach, we help you achieve healthy, beautiful
+              results that last.
+            </p>
+
+            <div className="flex items-center gap-6 mb-10">
+              <span className="rounded-full overflow-hidden ring ring-primary-500 aspect-square">
+                <Image
+                  src={"/images/about-sm-img.png"}
+                  alt="shape"
+                  width={80}
+                  height={80}
+                />
+              </span>
+              <div className="space-y-0.5">
+                <h2 className="card-title">Dr. Smith Moore</h2>
+                <p>Dentist at global Dentistry</p>
+              </div>
+            </div>
+            <Link href={"/about"} className="primary-btn uppercase">
+              LEARN MORE
+            </Link>
+          </div>
+          {/*images*/}
+          <div className="max-w-max mx-auto">
+            <Image
+              src={"/images/about-section-img.png"}
+              alt="shape"
+              width={512}
+              height={557}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="section">
+        <Testimonials />
+      </section>
+
+      {/*CTA*/}
+      <section className="section">
+        <Cta />
+      </section>
+
+      {/*blog */}
+      <section className="section">
+        <div className="container">
+          {/*title*/}
+          <div>
+            <p className="subtitle">Resources</p>
+            <h2 className="title">Articles, Tips & Insights on Dental Care</h2>
+          </div>
+          {/*Wrapper*/}
+          <div className="grid mt-11 lg:mt-16 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {blogSecItems.map((item) => (
+              <BlogCard key={item.id} {...item} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
