@@ -151,7 +151,7 @@ export default function Footer() {
               <p className="text-blue-800 text-sm">
                 Made with ❤️ by{" "}
                 <a
-                  href="https://bijalijayalakshmijaynn.netlify.app/"
+                  href="https://bijali-jayalakshmi-jayan.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold bg-gradient-to-r from-blue-600 to-primary-600 bg-clip-text text-transparent hover:opacity-80 transition"
